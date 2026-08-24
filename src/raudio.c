@@ -1085,16 +1085,16 @@ bool ExportWaveAsCode(Wave wave, const char *fileName)
     char *txtData = (char *)RL_CALLOC(waveDataSize*6 + 2000, sizeof(char));
 
     int byteCount = 0;
-    byteCount += sprintf(txtData + byteCount, "\n//////////////////////////////////////////////////////////////////////////////////\n");
-    byteCount += sprintf(txtData + byteCount, "//                                                                              //\n");
-    byteCount += sprintf(txtData + byteCount, "// WaveAsCode exporter v1.1 - Wave data exported as an array of bytes           //\n");
-    byteCount += sprintf(txtData + byteCount, "//                                                                              //\n");
-    byteCount += sprintf(txtData + byteCount, "// more info and bugs-report:  github.com/raysan5/raylib                        //\n");
-    byteCount += sprintf(txtData + byteCount, "// feedback and support:       ray[at]raylib.com                                //\n");
-    byteCount += sprintf(txtData + byteCount, "//                                                                              //\n");
-    byteCount += sprintf(txtData + byteCount, "// Copyright (c) 2018-2025 Ramon Santamaria (@raysan5)                          //\n");
-    byteCount += sprintf(txtData + byteCount, "//                                                                              //\n");
-    byteCount += sprintf(txtData + byteCount, "//////////////////////////////////////////////////////////////////////////////////\n\n");
+    byteCount += sprintf(txtData + byteCount, "\n/********************************************************************************/\n");
+    byteCount += sprintf(txtData + byteCount, "/*                                                                              */\n");
+    byteCount += sprintf(txtData + byteCount, "/* WaveAsCode exporter v1.1 - Wave data exported as an array of bytes           */\n");
+    byteCount += sprintf(txtData + byteCount, "/*                                                                              */\n");
+    byteCount += sprintf(txtData + byteCount, "/* more info and bugs-report:  github.com/raysan5/raylib                        */\n");
+    byteCount += sprintf(txtData + byteCount, "/* feedback and support:       ray[at]raylib.com                                */\n");
+    byteCount += sprintf(txtData + byteCount, "/*                                                                              */\n");
+    byteCount += sprintf(txtData + byteCount, "/* Copyright (c) 2018-2025 Ramon Santamaria (@raysan5)                          */\n");
+    byteCount += sprintf(txtData + byteCount, "/*                                                                              */\n");
+    byteCount += sprintf(txtData + byteCount, "/********************************************************************************/\n\n");
 
     // Get file name from path and convert variable name to uppercase
     char varFileName[256] = { 0 };
@@ -1102,7 +1102,7 @@ bool ExportWaveAsCode(Wave wave, const char *fileName)
     for (int i = 0; varFileName[i] != '\0'; i++) if (varFileName[i] >= 'a' && varFileName[i] <= 'z') { varFileName[i] = varFileName[i] - 32; }
 
     // Add wave information
-    byteCount += sprintf(txtData + byteCount, "// Wave data information\n");
+    byteCount += sprintf(txtData + byteCount, "/* Wave data information */\n");
     byteCount += sprintf(txtData + byteCount, "#define %s_FRAME_COUNT      %u\n", varFileName, wave.frameCount);
     byteCount += sprintf(txtData + byteCount, "#define %s_SAMPLE_RATE      %u\n", varFileName, wave.sampleRate);
     byteCount += sprintf(txtData + byteCount, "#define %s_SAMPLE_SIZE      %u\n", varFileName, wave.sampleSize);
